@@ -1,0 +1,9 @@
+.github
+.venv
+k8s
+.flake8
+dashboard.json
+docker-compose.yml
+Dockerfile
+Makefile
+*.md

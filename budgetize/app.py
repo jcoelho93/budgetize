@@ -26,7 +26,7 @@ SENDER_ADDRESS = os.environ["ACTIVOBANK_SENDER"]       # e.g. extratos@activoban
 ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
 PUSHGATEWAY_URL = os.environ.get("PUSHGATEWAY_URL", "http://prometheus-pushgateway:9091")
 DB_PATH = Path(os.environ.get("DB_PATH", "/data/bank.db"))
-GMAIL_TOKEN_PATH = Path(os.environ.get("GMAIL_TOKEN_PATH", "/secrets/gmail-token.json"))
+GMAIL_TOKEN_PATH = Path(os.environ.get("GMAIL_TOKEN_PATH", "/run/secrets/gmail-token.json"))
 
 GMAIL_SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
@@ -267,10 +267,8 @@ def push_metrics(data: dict):
     push_to_gateway(PUSHGATEWAY_URL, job="bank_analyser", registry=registry)
     log.info(f"Pushed metrics for {period} to {PUSHGATEWAY_URL}")
 
-# ── Main ──────────────────────────────────────────────────────────────────────
 
-
-def main():
+def run():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -296,4 +294,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run()

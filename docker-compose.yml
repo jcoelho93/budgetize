@@ -1,0 +1,7 @@
+services:
+  budgetize:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./.secrets:/run/secrets:ro

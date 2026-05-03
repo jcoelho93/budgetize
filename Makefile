@@ -7,3 +7,6 @@ secret:
 
 install:
 	python3 -m pip install -r requirements.txt
+
+build:
+	docker compose build

@@ -35,12 +35,12 @@ spec:
                 - name: DB_PATH
                   value: "/data/bank.db"
                 - name: GMAIL_TOKEN_PATH
-                  value: "/secrets/gmail-token.json"
+                  value: "/run/secrets/gmail-token.json"
               volumeMounts:
                 - name: data
                   mountPath: /data
                 - name: gmail-token
-                  mountPath: /secrets
+                  mountPath: /run/secrets
                   readOnly: true
               resources:
                 requests:
