@@ -1,0 +1,106 @@
+{
+  "title": "Bank Analyser",
+  "uid": "bank-analyser",
+  "timezone": "Europe/Lisbon",
+  "refresh": "1h",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Monthly Income vs Expenses",
+      "type": "barchart",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 8 },
+      "targets": [
+        {
+          "expr": "bank_monthly_income_eur",
+          "legendFormat": "Income {{period}}"
+        },
+        {
+          "expr": "bank_monthly_expenses_eur",
+          "legendFormat": "Expenses {{period}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Spending by Category (current month)",
+      "type": "piechart",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "bank_monthly_category_eur{period=~\"$period\"}",
+          "legendFormat": "{{category}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Category Trends",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "expr": "bank_monthly_category_eur",
+          "legendFormat": "{{category}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Net Savings",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 16, "w": 8, "h": 4 },
+      "targets": [
+        {
+          "expr": "bank_monthly_income_eur{period=~\"$period\"} - bank_monthly_expenses_eur{period=~\"$period\"}",
+          "legendFormat": "Net"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyEUR",
+          "thresholds": {
+            "steps": [
+              { "color": "red", "value": 0 },
+              { "color": "yellow", "value": 500 },
+              { "color": "green", "value": 1000 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "Flagged Transactions",
+      "type": "stat",
+      "gridPos": { "x": 8, "y": 16, "w": 8, "h": 4 },
+      "targets": [
+        {
+          "expr": "bank_monthly_flags_total{period=~\"$period\"}",
+          "legendFormat": "Flags"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "steps": [
+              { "color": "green", "value": 0 },
+              { "color": "yellow", "value": 1 },
+              { "color": "red", "value": 3 }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "period",
+        "type": "query",
+        "query": "label_values(bank_monthly_income_eur, period)",
+        "current": {},
+        "refresh": 2
+      }
+    ]
+  }
+}

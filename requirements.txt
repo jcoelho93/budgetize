@@ -1,0 +1,6 @@
+anthropic>=0.40.0
+google-auth>=2.50.0
+google-auth-oauthlib>=1.2.0
+google-api-python-client>=2.130.0
+prometheus-client>=0.20.0
+flake8

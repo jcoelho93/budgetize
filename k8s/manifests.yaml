@@ -1,0 +1,13 @@
+# ── Namespace ─────────────────────────────────────────────────────────────────
+
+---
+# ── Secrets (populate with kubectl create secret or sealed-secrets) ───────────
+#
+#
+# (See README for how to generate gmail-token.json)
+
+---
+# ── CronJob ───────────────────────────────────────────────────────────────────
+---
+# ── Pushgateway (receives metrics from the CronJob) ───────────────────────────
+

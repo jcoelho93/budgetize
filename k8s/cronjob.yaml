@@ -1,0 +1,61 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: budgetize
+  namespace: budgetize
+spec:
+  schedule: "0 9 2 * *"
+  timeZone: "Europe/Lisbon"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: analyser
+              image: ghcr.io/YOUR_GITHUB_USER/budgetize:latest
+              imagePullPolicy: Always
+              env:
+                - name: ANTHROPIC_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: budgetize-secrets
+                      key: anthropic-api-key
+                - name: ACTIVOBANK_SENDER
+                  valueFrom:
+                    secretKeyRef:
+                      name: budgetize-secrets
+                      key: activobank-sender
+                - name: PUSHGATEWAY_URL
+                  value: "http://prometheus-pushgateway.monitoring.svc.cluster.local:9091"
+                - name: DB_PATH
+                  value: "/data/bank.db"
+                - name: GMAIL_TOKEN_PATH
+                  value: "/secrets/gmail-token.json"
+              volumeMounts:
+                - name: data
+                  mountPath: /data
+                - name: gmail-token
+                  mountPath: /secrets
+                  readOnly: true
+              resources:
+                requests:
+                  memory: "256Mi"
+                  cpu: "100m"
+                limits:
+                  memory: "512Mi"
+                  cpu: "500m"
+          volumes:
+            - name: data
+              persistentVolumeClaim:
+                claimName: bank-data
+            - name: gmail-token
+              secret:
+                secretName: budgetize-secrets
+                items:
+                  - key: gmail-token.json
+                    path: gmail-token.json
